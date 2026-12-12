@@ -1,0 +1,23 @@
+name: lean-verified-algorithms
+
+on:
+  push:
+    paths:
+      - "lean-verified-algorithms/**"
+      - ".github/workflows/lean-verified-algorithms.yml"
+  pull_request:
+    paths:
+      - "lean-verified-algorithms/**"
+      - ".github/workflows/lean-verified-algorithms.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and check proofs
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean-verified-algorithms
+          build-args: "--wfail"

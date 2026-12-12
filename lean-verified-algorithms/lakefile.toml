@@ -1,0 +1,9 @@
+name = "verified-algorithms"
+version = "0.1.0"
+defaultTargets = ["VerifiedAlgorithms"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "VerifiedAlgorithms"
