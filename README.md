@@ -1,8 +1,8 @@
 # Engineering Portfolio — Martín Rouaux
 
 Software engineer with 20+ years of experience and a research background in formal methods.
-This repository collects projects across four areas I work in: **formal verification**,
-**post-quantum security**, **blockchain** and **software engineering**. Each project lives
+This repository collects projects across four areas I work in: **software engineering**,
+**formal verification**, **post-quantum security** and **blockchain**. Each project lives
 in its own folder with its own README, build instructions and tests.
 
 [LinkedIn](https://linkedin.com/in/martinfrouaux) · La Plata, Argentina (remote)
@@ -10,6 +10,12 @@ in its own folder with its own README, build instructions and tests.
 ---
 
 ## Areas of focus
+
+### Software engineering
+Over two decades I've worked as a developer, tech lead and platform engineer across many
+domains. One thread runs through all of it: automation that checks software is correct.
+That means test frameworks, CI/CD pipelines and release automation that catch problems
+before they reach production. Formal verification is the next step on that path.
 
 ### Formal verification
 I started in program analysis: my published research covers static analysis of the memory
@@ -27,12 +33,6 @@ to them costs real systems, especially blockchains, which depend on signatures.
 I build Hedera Hashgraph features in production, I hold the Cyfrin Updraft Smart Contracts
 Auditor certification, and I'm a Cardano Certified Associate. My focus is smart contract
 security: finding bugs, writing invariants and testing them.
-
-### Software engineering
-Over two decades I've worked as a developer, tech lead and platform engineer across many
-domains. One thread runs through all of it: automation that checks software is correct.
-That means test frameworks, CI/CD pipelines and release automation that catch problems
-before they reach production. Formal verification is the next step on that path.
 
 ---
 
