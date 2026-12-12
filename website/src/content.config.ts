@@ -8,6 +8,7 @@ export const TAGS = [
   'post-quantum',
   'blockchain',
   'software-engineering',
+  'ai',
 ] as const;
 
 const blog = defineCollection({
