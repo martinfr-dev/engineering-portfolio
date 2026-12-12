@@ -1,0 +1,116 @@
+---
+import { url } from '../paths';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Formal verification, post-quantum security, blockchain and software engineering.' } = Astro.props;
+const siteName = 'Martín Rouaux';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title={siteName} href={url('rss.xml')} />
+  </head>
+  <body>
+    <header>
+      <a class="name" href={url('/')}>{siteName}</a>
+      <nav>
+        <a href={url('blog/')}>Blog</a>
+        <a href="https://github.com/martinfr-dev/engineering-portfolio">GitHub</a>
+        <a href={url('rss.xml')}>RSS</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --text: #1f2328;
+    --muted: #59636e;
+    --bg: #ffffff;
+    --code-bg: #f6f8fa;
+    --accent: #0969da;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e6edf3;
+      --muted: #9198a1;
+      --bg: #0d1117;
+      --code-bg: #161b22;
+      --accent: #4493f8;
+    }
+    .astro-code,
+    .astro-code span {
+      color: var(--shiki-dark) !important;
+      background-color: var(--shiki-dark-bg) !important;
+    }
+  }
+  body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+  header .name {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav a {
+    margin-left: 1rem;
+  }
+  a {
+    color: var(--accent);
+  }
+  h1,
+  h2 {
+    line-height: 1.25;
+  }
+  pre {
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  :not(pre) > code {
+    background: var(--code-bg);
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  ul.posts {
+    list-style: none;
+    padding: 0;
+  }
+  ul.posts li {
+    margin-bottom: 1.25rem;
+  }
+</style>
