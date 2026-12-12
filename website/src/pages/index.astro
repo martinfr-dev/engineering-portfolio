@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { publishedPosts } from '../posts';
+import { url } from '../paths';
+
+const latest = (await publishedPosts()).slice(0, 5);
+---
+
+<Base title="Martín Rouaux">
+  <h1>Martín Rouaux</h1>
+  <p>
+    Software engineer with 20+ years of experience and a research background in formal methods.
+    I write here about what I'm building and learning: machine-checked proofs in Lean 4,
+    post-quantum cryptography, blockchain security, and the automation that keeps software correct.
+  </p>
+  <p>
+    The code for everything on this site lives in my
+    <a href="https://github.com/martinfr-dev/engineering-portfolio">engineering portfolio</a>.
+  </p>
+
+  <h2>Latest posts</h2>
+  <PostList posts={latest} />
+  <p><a href={url('blog/')}>All posts →</a></p>
+</Base>
