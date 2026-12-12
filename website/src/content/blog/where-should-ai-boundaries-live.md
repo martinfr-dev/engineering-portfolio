@@ -3,7 +3,7 @@ title: "Where should AI boundaries live?"
 description: Cryptographers ask AI labs to lift limits on cryptanalysis. Max Tegmark argues for limits we can prove. Two views of what an AI boundary should be.
 date: 2026-12-12
 tags: [ai, formal-verification]
-draft: true
+draft: false
 ---
 
 Yesterday a group of cryptography researchers, including Dan Boneh, Martin
