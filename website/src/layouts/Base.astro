@@ -17,7 +17,14 @@ const siteName = 'Martín Rouaux';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
     <meta name="description" content={description} />
-    <link rel="alternate" type="application/rss+xml" title={siteName} href={url('rss.xml')} />
+    <script is:inline>
+      // Runs before the page paints: use the saved choice, else the system setting.
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <header>
@@ -25,7 +32,11 @@ const siteName = 'Martín Rouaux';
       <nav>
         <a href={url('blog/')}>Blog</a>
         <a href="https://github.com/martinfr-dev/engineering-portfolio">GitHub</a>
-        <a href={url('rss.xml')}>RSS</a>
+        <a href="https://linkedin.com/in/martinfrouaux">LinkedIn</a>
+        <button id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <span class="icon-dark" aria-hidden="true">☾</span>
+          <span class="icon-light" aria-hidden="true">☀</span>
+        </button>
       </nav>
     </header>
     <main>
@@ -34,28 +45,44 @@ const siteName = 'Martín Rouaux';
   </body>
 </html>
 
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle')!;
+
+  function label() {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    button.setAttribute('aria-label', `Switch to ${next} theme`);
+  }
+
+  label();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    label();
+  });
+</script>
+
 <style is:global>
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --text: #1f2328;
     --muted: #59636e;
     --bg: #ffffff;
     --code-bg: #f6f8fa;
     --accent: #0969da;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --text: #e6edf3;
-      --muted: #9198a1;
-      --bg: #0d1117;
-      --code-bg: #161b22;
-      --accent: #4493f8;
-    }
-    .astro-code,
-    .astro-code span {
-      color: var(--shiki-dark) !important;
-      background-color: var(--shiki-dark-bg) !important;
-    }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --text: #e6edf3;
+    --muted: #9198a1;
+    --bg: #0d1117;
+    --code-bg: #161b22;
+    --accent: #4493f8;
+  }
+  :root[data-theme='dark'] .astro-code,
+  :root[data-theme='dark'] .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
   }
   body {
     max-width: 44rem;
@@ -68,7 +95,7 @@ const siteName = 'Martín Rouaux';
   header {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 3rem;
@@ -78,8 +105,26 @@ const siteName = 'Martín Rouaux';
     color: var(--text);
     text-decoration: none;
   }
-  nav a {
-    margin-left: 1rem;
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  #theme-toggle {
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+  /* Show the icon of the theme you would switch to. */
+  :root[data-theme='dark'] .icon-dark,
+  :root:not([data-theme='dark']) .icon-light {
+    display: none;
   }
   a {
     color: var(--accent);
