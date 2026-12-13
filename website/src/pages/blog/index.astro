@@ -7,6 +7,21 @@ const posts = await publishedPosts();
 ---
 
 <Base title="Blog">
-  <h1>Blog</h1>
-  <PostList posts={posts} />
+  <section class="wide">
+    <h1>Blog</h1>
+    <p class="lead">Notes on formal verification, cryptography, AI and software engineering.</p>
+    <PostList posts={posts} detailed />
+  </section>
 </Base>
+
+<style>
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.25rem, 5vw, 3rem);
+  }
+  .lead {
+    margin: 0 0 3rem;
+    font-size: 1.25rem;
+    color: var(--muted);
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import { url } from '../paths';
 
 interface Props {
@@ -8,6 +9,8 @@ interface Props {
 
 const { title, description = 'Formal verification, post-quantum security, blockchain and software engineering.' } = Astro.props;
 const siteName = 'Martín Rouaux';
+const github = 'https://github.com/martinfr-dev/engineering-portfolio';
+const linkedin = 'https://linkedin.com/in/martinfrouaux';
 ---
 
 <!doctype html>
@@ -27,21 +30,31 @@ const siteName = 'Martín Rouaux';
     </script>
   </head>
   <body>
-    <header>
+    <header class="site-header wide">
       <a class="name" href={url('/')}>{siteName}</a>
-      <nav>
-        <a href={url('blog/')}>Blog</a>
-        <a href="https://github.com/martinfr-dev/engineering-portfolio">GitHub</a>
-        <a href="https://linkedin.com/in/martinfrouaux">LinkedIn</a>
-        <button id="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <span class="icon-dark" aria-hidden="true">☾</span>
-          <span class="icon-light" aria-hidden="true">☀</span>
+      <nav aria-label="Main">
+        <a class="icon-button" href={url('blog/')} aria-label="Blog" title="Blog">
+          <Icon name="blog" />
+        </a>
+        <a class="icon-button" href={github} aria-label="GitHub" title="GitHub">
+          <Icon name="github" />
+        </a>
+        <a class="icon-button" href={linkedin} aria-label="LinkedIn" title="LinkedIn">
+          <Icon name="linkedin" />
+        </a>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme">
+          <span class="icon-dark"><Icon name="moon" /></span>
+          <span class="icon-light"><Icon name="sun" /></span>
         </button>
       </nav>
     </header>
     <main>
       <slot />
     </main>
+    <footer class="site-footer wide">
+      <span>© {new Date().getFullYear()} {siteName}</span>
+      <span>Built with <a href="https://astro.build">Astro</a></span>
+    </footer>
   </body>
 </html>
 
@@ -52,6 +65,7 @@ const siteName = 'Martín Rouaux';
   function label() {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     button.setAttribute('aria-label', `Switch to ${next} theme`);
+    button.setAttribute('title', `Switch to ${next} theme`);
   }
 
   label();
@@ -65,77 +79,143 @@ const siteName = 'Martín Rouaux';
 <style is:global>
   :root {
     color-scheme: light;
-    --text: #1f2328;
-    --muted: #59636e;
+    --text: #111827;
+    --heading: #111827;
+    --muted: #6b7280;
     --bg: #ffffff;
-    --code-bg: #f6f8fa;
-    --accent: #0969da;
+    --border: #e5e7eb;
+    --surface: #f3f4f6;
+    --surface-hover: #e5e7eb;
+    --accent: #2563eb;
+    --button-bg: #000000;
+    --button-text: #ffffff;
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
-    --text: #e6edf3;
-    --muted: #9198a1;
-    --bg: #0d1117;
-    --code-bg: #161b22;
-    --accent: #4493f8;
+    --text: #d1d5db;
+    --heading: #f9fafb;
+    --muted: #9ca3af;
+    --bg: #000000;
+    --border: #1f2937;
+    --surface: #111827;
+    --surface-hover: #1f2937;
+    --accent: #60a5fa;
+    --button-bg: #ffffff;
+    --button-text: #000000;
   }
   :root[data-theme='dark'] .astro-code,
   :root[data-theme='dark'] .astro-code span {
     color: var(--shiki-dark) !important;
     background-color: var(--shiki-dark-bg) !important;
   }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
   body {
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
-    font: 17px/1.65 system-ui, sans-serif;
+    margin: 0;
+    padding: 0 1.25rem;
+    font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color: var(--text);
     background: var(--bg);
+    transition: background-color 0.3s, color 0.3s;
   }
-  header {
+  .wide {
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+  .narrow {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  /* Header */
+  .site-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 3rem;
+    gap: 1rem;
+    padding: 2rem 0;
   }
-  header .name {
+  .site-header .name {
+    font-size: 1.5rem;
     font-weight: 600;
-    color: var(--text);
+    color: var(--heading);
     text-decoration: none;
   }
-  nav {
+  .site-header nav {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem;
   }
-  #theme-toggle {
-    font: inherit;
-    font-size: 1.1rem;
-    line-height: 1;
-    padding: 0.3rem 0.5rem;
-    border: 1px solid var(--muted);
-    border-radius: 6px;
-    background: none;
-    color: var(--text);
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--heading);
     cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .icon-button:hover {
+    background: var(--surface-hover);
+  }
+  .icon-button > span {
+    display: inline-flex;
   }
   /* Show the icon of the theme you would switch to. */
   :root[data-theme='dark'] .icon-dark,
   :root:not([data-theme='dark']) .icon-light {
-    display: none;
+    display: none !important;
   }
+
+  main {
+    padding: 2.5rem 0;
+  }
+
+  /* Footer */
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .site-footer a {
+    color: inherit;
+  }
+  .site-footer a:hover {
+    color: var(--heading);
+  }
+
+  /* Text */
   a {
     color: var(--accent);
   }
   h1,
-  h2 {
+  h2,
+  h3 {
+    color: var(--heading);
     line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+  .muted {
+    color: var(--muted);
   }
   pre {
     padding: 1rem;
-    border-radius: 6px;
+    border-radius: 0.5rem;
     overflow-x: auto;
     font-size: 0.85rem;
   }
@@ -143,19 +223,47 @@ const siteName = 'Martín Rouaux';
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   :not(pre) > code {
-    background: var(--code-bg);
+    background: var(--surface);
     padding: 0.1em 0.3em;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     font-size: 0.9em;
   }
-  .muted {
-    color: var(--muted);
+
+  /* Tags and buttons */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
-  ul.posts {
-    list-style: none;
-    padding: 0;
+  .tag {
+    display: inline-flex;
+    padding: 0.125rem 0.625rem;
+    border-radius: 0.375rem;
+    background: var(--surface);
+    color: var(--heading);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
   }
-  ul.posts li {
-    margin-bottom: 1.25rem;
+  .button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 999px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    text-decoration: none;
+    box-shadow: 0 2rem 3rem rgba(21, 21, 21, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2.5rem 4rem rgba(21, 21, 21, 0.28);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
   }
 </style>
