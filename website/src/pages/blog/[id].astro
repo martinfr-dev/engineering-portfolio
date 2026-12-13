@@ -1,22 +1,120 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { publishedPosts } from '../../posts';
+import { formatDate, publishedPosts, readingMinutes } from '../../posts';
+import { url } from '../../paths';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    // Posts are newest first: the previous index is newer, the next is older.
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
-const fmt = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
+const minutes = readingMinutes(post);
 ---
 
 <Base title={post.data.title} description={post.data.description}>
-  <article>
-    <h1>{post.data.title}</h1>
-    <p class="muted">{fmt.format(post.data.date)} · {post.data.tags.join(', ')}</p>
-    <Content />
+  <article class="narrow">
+    <header>
+      <div class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {' • '}<span>{minutes} min read</span>
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="description">{post.data.description}</p>
+      <div class="tags" aria-label="Tags">
+        {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      (newer || older) && (
+        <nav class="pager" aria-label="More posts">
+          {older ? (
+            <a href={url(`blog/${older.id}/`)}>
+              <span class="muted">← Older post</span>
+              {older.data.title}
+            </a>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <a class="right" href={url(`blog/${newer.id}/`)}>
+              <span class="muted">Newer post →</span>
+              {newer.data.title}
+            </a>
+          )}
+        </nav>
+      )
+    }
   </article>
 </Base>
+
+<style>
+  header {
+    margin-bottom: 2.5rem;
+  }
+  .meta {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0.5rem 0 1.5rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .description {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    color: var(--muted);
+  }
+  .prose {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+  .prose :global(h2) {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.75rem;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 50%;
+    color: var(--heading);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .pager a:hover {
+    text-decoration: underline;
+  }
+  .pager .right {
+    text-align: right;
+    margin-left: auto;
+  }
+  .pager .muted {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+</style>
