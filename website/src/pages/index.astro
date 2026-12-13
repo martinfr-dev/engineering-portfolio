@@ -22,7 +22,7 @@ const latest = (await publishedPosts()).slice(0, 5);
 
   <section class="wide">
     <PostList posts={latest} />
-    <p class="all"><a href={url('blog/')}>All posts →</a></p>
+    <p class="all"><a href={url('blog/')}>View all posts <span aria-hidden="true">→</span></a></p>
   </section>
 </Base>
 
@@ -44,6 +44,18 @@ const latest = (await publishedPosts()).slice(0, 5);
     color: var(--muted);
   }
   .all {
-    margin-top: 1.5rem;
+    margin-top: 6rem;
+    text-align: center;
+  }
+  .all a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--heading);
+    text-decoration: none;
+  }
+  .all a:hover {
+    text-decoration: underline;
   }
 </style>
