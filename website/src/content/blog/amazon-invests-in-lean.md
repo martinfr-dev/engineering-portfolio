@@ -3,7 +3,7 @@ title: "Amazon invests in Lean"
 description: Amazon is backing the Lean Focused Research Organization, betting that proofs, not only tests, should be in every developer's reach.
 date: 2026-12-14
 tags: [formal-verification, ai]
-draft: true
+draft: false
 ---
 
 While I'm learning Lean, I came across
